@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Jaanu's Champ 💗</title>
+<style>
+body{
+    margin:0;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg,#ffd6e7,#ffeaf3);
+    overflow-x:hidden;
+}
+h1{
+    text-align:center;
+    color:#d63384;
+    margin-top:30px;
+}
+.subtitle{
+    text-align:center;
+    color:#7a3b5c;
+    margin-bottom:25px;
+}
+.container{
+    max-width:900px;
+    margin:auto;
+    padding:20px;
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:18px;
+}
+.card{
+    background:white;
+    border-radius:18px;
+    padding:20px;
+    cursor:pointer;
+    box-shadow:0 4px 12px rgba(0,0,0,.12);
+    transition:.25s;
+}
+.card:hover{
+    transform:translateY(-4px);
+}
+.modal{
+    display:none;
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,.45);
+}
+.modal-content{
+    background:#fff7fb;
+    width:min(90%,700px);
+    margin:8vh auto;
+    padding:25px;
+    border-radius:20px;
+    color:#5a2a44;
+}
+.close{
+    float:right;
+    cursor:pointer;
+    font-size:24px;
+}
+.heart{
+    position:fixed;
+    bottom:-20px;
+    animation:float 10s linear infinite;
+    opacity:.5;
+}
+@keyframes float{
+    from{transform:translateY(0);}
+    to{transform:translateY(-120vh);}
+}
+</style>
+</head>
+<body>
+
+<h1>For Jaanu's Champ 💗</h1>
+<p class="subtitle">A little collection of letters for your journey 🫂</p>
+
+<div class="container" id="cards"></div>
+
+<div class="modal" id="modal">
+  <div class="modal-content">
+    <span class="close" onclick="closeModal()">&times;</span>
+    <h2 id="title"></h2>
+    <p id="letter" style="white-space:pre-wrap; line-height:1.8;"></p>
+  </div>
+</div>
+
+<script>
+const letters = [
+["💌 Open First","Proud of you my champ🥹💗"],
+["💌 Open when you are nervous on your first day","All the best for your first day work. It's okeyy ellaam first time la... namma dhaa paathuklaam! Relax aah iruuu and win your first day🫂"],
+["💌 Open when you doubt yourself","Oru Varsham enna enna keppaanga ney theriyaama prepare pannirkka.. ippo idhudhaa vela nu namakku therinjrchu.. ini therinjadhukku prepare panna pora avlodhaaa... simplee... therila naah ketu kathuklaam... life is all about learning right?!🫂"],
+["💌 Open when you have bad day at work","Orunaal dhaane... good days la epdi namma aagaa nu accept pannikromoo hard days ah yum accept panniklaam... enna kastamaa irundhchoo enta vandhuu pesuuu... I'm there to be with you on your hard days tooo🫂🫂 not only in the happy days😌"],
+["💌 Open when you have good day at work","Super superrrr🫶🏻 idhey maari ellaa naalum happy aah irukkum... neeyum happy aah ellaathayum approach panni positive aah eduthukanum💗"],
+["💌 Open when you get your first salary","See? You were worried - but you made it!!!🥹 How's the feeling of getting your own earned salary?!"],
+["💌 Open when you miss me","Enkita nera vandhu sollu mogarakatta😂🫂 naa kooda dhaa irukkenn🖤🫶🏻"],
+["💌 Open when you feel like giving up","Konja Varsham lite aah kastapadlaamm aproo ellaamey namma nenacha padi nallaaa amayum🥹🫶🏻 don't give up easily.. Naa unna apdiyaa valathrkke😂🖤 NAMMADHAAA! NAMMADHAAAA!!! enna kastam naalum solluu🫂 naa irukken namma paathuklaam..."],
+["💌 Open when you need a reminder of how proud I am","One year aah evloo hardwork pannirka you proved to yourself that you can keep going even when things don't workout immediately.... adha nyaabaga paduthi paaruuu. I am very very very proud of you for everything my loveee🫂🖤 never think yourself low or feel unwanted... I am proud of every milestone you reach🥹🫶🏻 eppayum thirumbi paathaa naa clap pannitu unakaaga iruppen!"],
+["💌 Open after one year","A year ago- you were searching for a job.\nToday, you're building a career.\nI always knew you could do it.\n\nLove,\nJanani 💗"]
+];
+
+const container=document.getElementById('cards');
+letters.forEach((l,i)=>{
+ let d=document.createElement('div');
+ d.className='card';
+ d.innerHTML=l[0];
+ d.onclick=()=>openLetter(l[0],l[1]);
+ container.appendChild(d);
+});
+
+function openLetter(t,txt){
+ document.getElementById('title').textContent=t;
+ document.getElementById('letter').textContent=txt;
+ document.getElementById('modal').style.display='block';
+}
+function closeModal(){
+ document.getElementById('modal').style.display='none';
+}
+
+for(let i=0;i<25;i++){
+ let h=document.createElement('div');
+ h.className='heart';
+ h.innerHTML='💗';
+ h.style.left=Math.random()*100+'vw';
+ h.style.animationDuration=(6+Math.random()*8)+'s';
+ h.style.fontSize=(16+Math.random()*20)+'px';
+ document.body.appendChild(h);
+}
+</script>
+</body>
+</html>
